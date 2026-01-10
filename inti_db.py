@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 DB_NAME = "hospital_enhanced.db"
 
 class HospitalDatabase:
-    """Database handler for the hospital system - ENHANCED VERSION"""
+    
     
     def __init__(self):
         self.conn = None
