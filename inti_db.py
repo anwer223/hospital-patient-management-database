@@ -156,7 +156,6 @@ class HospitalDatabase:
         self.conn.commit()
         print("✅ Enhanced tables created successfully!")
         
-        # Insert vital types
         self.insert_vital_types()
     
     def insert_vital_types(self):
@@ -186,7 +185,6 @@ class HospitalDatabase:
         try:
             print("Inserting comprehensive sample data...")
             
-            # Clear tables
             tables = ['user_activity', 'alarms', 'vital_readings', 'device_assignments', 
                      'devices', 'patients']
             
@@ -362,7 +360,7 @@ class HospitalDatabase:
             self.conn.rollback()
             raise
     
-    # ========== PATIENT METHODS ==========
+    # PATIENT METHODS
     
     def get_all_patients(self):
         """Get all patients"""
@@ -392,7 +390,7 @@ class HospitalDatabase:
             print(f"Error adding patient: {e}")
             return False
     
-    # ========== DEVICE METHODS ==========
+    # DEVICE METHODS
     
     def get_all_devices(self):
         """Get all devices"""
@@ -421,7 +419,7 @@ class HospitalDatabase:
             print(f"Error adding device: {e}")
             return False
     
-    # ========== VITAL METHODS ==========
+    # VITAL METHODS
     
     def get_vital_types(self):
         """Get all vital sign types"""
@@ -438,7 +436,6 @@ class HospitalDatabase:
         try:
             cur = self.conn.cursor()
             
-            # Get thresholds
             cur.execute("SELECT normal_min, normal_max, critical_min, critical_max FROM vital_types WHERE vital_id = ?", (vital_id,))
             vital = cur.fetchone()
             
@@ -476,7 +473,7 @@ class HospitalDatabase:
             print(f"Error adding vital reading: {e}")
             return False
     
-    # ========== ALARM METHODS ==========
+    # ALARM METHODS
     
     def get_all_alarms(self):
         """Get all alarms"""
@@ -508,7 +505,7 @@ class HospitalDatabase:
             print(f"Error acknowledging alarm: {e}")
             return False
     
-    # ========== STATISTICS ==========
+    # STATISTICS
     
     def get_statistics(self):
         """Get system statistics"""
@@ -543,9 +540,7 @@ class HospitalDatabase:
         if self.conn:
             self.conn.close()
 
-# ============================================================================
 # MAIN MENU AND FUNCTIONS
-# ============================================================================
 
 def clear_screen():
     """Clear the console screen"""
@@ -608,7 +603,6 @@ def add_vital_reading(db):
     """Add a vital reading"""
     print("\n--- ADD VITAL READING ---")
     
-    # Get patients
     patients = db.get_all_patients()
     if not patients:
         print("No patients found!")
@@ -621,7 +615,6 @@ def add_vital_reading(db):
     
     patient_id = int(input("\nSelect Patient ID: "))
     
-    # Get vital types
     vital_types = db.get_vital_types()
     print("\nAvailable Vital Signs:")
     for vital in vital_types:
@@ -766,9 +759,7 @@ def view_vital_readings(db):
     
     input("\nPress Enter to continue...")
 
-# ============================================================================
 # MAIN PROGRAM
-# ============================================================================
 
 def main():
     """Main program loop"""
